@@ -1,0 +1,11 @@
+# Configuration et donnees locales
+*.local.php
+.env
+.env.*
+*.sqlite*
+*.db*
+*.ics
+/edt-data/
+/data/
+/sessions/
+/cache/

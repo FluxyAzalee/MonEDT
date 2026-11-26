@@ -1,0 +1,140 @@
+/* Couleurs : pour coller exactement à ton portfolio, change juste ces variables */
+:root {
+  color-scheme: light dark;
+  --fond: #f7f3fc;
+  --carte: #ffffff;
+  --bordure: #ddd2ee;
+  --texte: #2a1f3d;
+  --gris: #75698c;
+  --accent: #7c4dcc;
+  --accent-texte: #ffffff;
+  --rose: #e0709a;      /* le rose de l'azalée */
+  --erreur: #c0334d;
+  --alerte: #a9650a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #151020;
+    --carte: #1f1830;
+    --bordure: #3b2f57;
+    --texte: #efe9f8;
+    --gris: #a99dc0;
+    --accent: #a97ef2;
+    --accent-texte: #151020;
+    --rose: #f28fb4;
+    --erreur: #ff7a8e;
+    --alerte: #f0b35a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Consolas, "SF Mono", Menlo, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 auto;
+  padding: 16px;
+  max-width: 640px;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+h1 { font-size: 1rem; font-weight: normal; margin: 24px 0 8px; color: var(--accent); }
+h1::before { content: "## "; color: var(--gris); }
+
+h2 { font-size: .9rem; font-weight: normal; margin: 16px 0 8px; color: var(--gris); text-transform: capitalize; }
+h2::before { content: "// "; }
+
+/* titre de la page d'accueil */
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  margin: 36px 0 20px;
+}
+.titre::before { content: none; }
+.titre::after { content: "_"; color: var(--rose); animation: clignote 1s steps(1) infinite; }
+@keyframes clignote { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .titre::after { animation: none; } }
+
+/* cartes */
+.cours, .devoir, details, .carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--couleur, var(--bordure));
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.cours.en-cours { outline: 2px solid var(--rose); }
+.cours.fini { opacity: .45; }
+.heure { color: var(--gris); font-size: .85rem; }
+.salle { font-size: 1.8rem; font-weight: bold; margin: 2px 0; }
+.nom { font-size: .9rem; }
+
+.devoir { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.devoir small { color: var(--gris); }
+.devoir .retard { color: var(--erreur); font-weight: bold; }
+.actions { display: flex; gap: 6px; flex-shrink: 0; }
+.actions form { margin: 0; }
+
+/* en-tête de la page edt */
+.entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.entete > div { display: flex; align-items: center; gap: 8px; }
+.entete form { margin: 0; }
+.groupe { color: var(--gris); }
+
+/* formulaires */
+form { display: flex; flex-direction: column; gap: 8px; }
+details form { margin-top: 10px; }
+summary { color: var(--accent); cursor: pointer; }
+
+input, select {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 8px;
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+input:focus, select:focus, button:focus-visible, .bouton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.choix-groupe { display: flex; gap: 8px; }
+.choix-groupe select { flex: 1; min-width: 0; }
+
+button, .bouton {
+  display: inline-block;
+  font-family: inherit;
+  font-size: .9rem;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover, .bouton:hover { background: var(--accent); color: var(--accent-texte); }
+button.gris, .bouton.gris { color: var(--gris); border-color: var(--bordure); }
+button.gris:hover, .bouton.gris:hover { background: var(--bordure); color: var(--texte); }
+
+.boutons { display: flex; gap: 8px; }
+.boutons button { flex: 1; }
+
+.erreur, .alerte {
+  border: 1px solid var(--erreur);
+  color: var(--erreur);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.alerte { border-color: var(--alerte); color: var(--alerte); }
